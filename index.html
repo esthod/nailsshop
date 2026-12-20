@@ -429,7 +429,7 @@ async function cargarDesdeSheet(){
     const rows = parseCSV(csv);
     if(rows.length < 2) return;
     const headers = rows[0].map(h => h.trim().toLowerCase());
-    const idx = name => headers.indexOf(name);
+    const idx = vistaActiva[p.id] ?? 0;
     const items = rows.slice(1).map(r => {
       const get = name => (r[idx(name)] || "").trim();
       const id = get("id");
@@ -460,6 +460,24 @@ function fotosDe(p){
     { src: imgSrc(p.img), label: "Puestas", file: p.img },
     { src: imgSrc(realFile), label: "Real", file: realFile }
   ];
+}
+
+  function handleImgError(img){
+  const fb = img.dataset.fb;
+  if(fb && img.src !== fb && !img.dataset.triedFb){
+    img.dataset.triedFb = "1";
+    img.src = fb;
+    return;
+  }
+  img.style.display = "none";
+  const parent = img.parentNode;
+  if(parent && !parent.querySelector(".img-fallback")){
+    const msg = document.createElement("span");
+    msg.className = "img-fallback";
+    msg.style.cssText = "padding:12px;text-align:center;font-size:.78rem;color:#fff";
+    msg.textContent = `Sin foto (${img.dataset.label || "catálogo"})`;
+    parent.appendChild(msg);
+  }
 }
 
 function goSlide(prodId, idx){
@@ -525,17 +543,28 @@ function renderCatalogo(){
     const idx = Math.min(vistaActiva[p.id] || 0, fotos.length - 1);
     const hasTwo = fotos.length > 1;
 
-    const slidesHTML = fotos.map((f, i) => `
-      <div
-        class="slide"
-        onpointerdown="dragMoved=false"
-        onpointermove="dragMoved=true"
-        onclick="if(!dragMoved) zoom('${p.id}', ${i})"
+   const slidesHTML = fotos.map((f, i) => {
+  const other = fotos[1 - i];
+  const fallback = other ? other.src : "";
+  return `
+    <div
+      class="slide ${i === idx ? "active" : ""}"
+      onpointerdown="dragMoved=false"
+      onpointermove="dragMoved=true"
+      onclick="if(!dragMoved) zoom('${p.id}', ${i})"
+    >
+      ${hasTwo ? `<span class="view-tag">${f.label}</span>` : ""}
+      <img
+        src="${f.src}"
+        alt="${p.nombre} — ${f.label}"
+        loading="lazy"
+        data-fb="${fallback}"
+        data-label="${f.label}"
+        onerror="handleImgError(this)"
       >
-        ${hasTwo ? `<span class="view-tag">${f.label}</span>` : ""}
-        <img src="${f.src}" alt="${p.nombre} — ${f.label}" loading="lazy" onerror="this.style.display='none';this.parentNode.insertAdjacentHTML('beforeend','<span style=&quot;padding:12px;text-align:center;font-size:.82rem&quot;>Sube ${f.file} a /fotos</span>')">
-      </div>
-    `).join("");
+    </div>
+  `;
+}).join("");
 
     const controlsHTML = hasTwo ? `
       <button type="button" class="arr prev" title="Foto anterior" aria-label="Foto anterior de ${p.nombre}" onclick="stepSlide(event, '${p.id}', -1)">‹</button>
