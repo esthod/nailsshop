@@ -27,10 +27,9 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Figtree,system-ui,sans-serif;padding-bottom:96px}
 h1,h2,h3,.f{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.1;color:var(--plum2)}
 button,input,select{font:inherit;color:inherit}
-.wrap{max-width:1160px;
-  margin:0 auto;
-  padding:0 24px;}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:66px;padding:6px 0}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--plum2)}
 .logo-badge{
@@ -45,56 +44,27 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;min-heig
 .pill{border:0;border-radius:99px;background:var(--plum);color:var(--on-plum);padding:9px 18px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
 .pill.ghost{background:transparent;color:var(--plum);border:1.5px solid var(--plum)}
 
-.hero{display:grid;
-  grid-template-columns:1fr;
-  gap:24px;
-  align-items:center;
-  padding:42px 0 32px;}
+.hero{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;padding:42px 0 32px}
 .hero h1{font-size:clamp(2.3rem,6vw,4.2rem);letter-spacing:-.02em}
 .hero h1 em{color:var(--gold)}
 .hero p{color:var(--soft);font-size:1.05rem;max-width:36ch;margin:14px 0 22px}
 .hero .btns{display:flex;gap:10px;flex-wrap:wrap}
 
-.logo-hero{display:flex;justify-content:center;align-items:center}
-.logo-circle{
-  width:min(170px,78vw);
-  aspect-ratio:1/1;
-  border-radius:50%;
-  overflow:hidden;
-  background:var(--rose);
-  border:6px solid var(--card);
-  box-shadow:0 14px 36px rgba(90,61,107,.16);
-  display:grid;
-  place-items:center;
-}
-.logo-circle img{width:100%;height:100%;object-fit:cover;display:block}
-
-.perks{display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
-  gap:16px;
-  margin:24px 0 40px;}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:24px 0 40px}
 .perks div{background:var(--blush);border-radius:16px;padding:14px 16px;font-size:.9rem;color:var(--soft)}
 .perks b{display:block;color:var(--plum2);font-size:.98rem;margin-bottom:2px}
 
-.tools{margin:40px 0 24px;}
+.tools{margin:40px 0 24px}
 .tools h2{font-size:2rem;margin-bottom:14px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .row input,.row select{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px}
 .row input{flex:1;min-width:200px}
 #count{color:var(--soft);font-size:.9rem;margin-top:10px}
 
-.grid{display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));
-  gap:22px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
 
 .ph{position:relative;aspect-ratio:4/5;background:var(--rose);overflow:hidden}
-.carousel{
-  display:flex;width:100%;height:100%;
-  overflow-x:auto;scroll-snap-type:x mandatory;
-  scroll-behavior:smooth;scrollbar-width:none;
-  touch-action:pan-x;
-}
 .carousel{position:relative;width:100%;height:100%;overflow:hidden}
 .slide{position:absolute;inset:0;width:100%;height:100%;display:none;cursor:zoom-in;place-items:center}
 .slide.active{display:grid}
@@ -221,12 +191,13 @@ footer a{color:var(--plum);font-weight:700}
 
 <nav>
   <div class="wrap">
-<a class="logo" href="#top" aria-label="Nails Shop">
-  <span class="logo-badge">
-    <img src="fotos/logo.png" alt="Logo Nails Shop" onerror="this.style.display='none';this.parentNode.textContent='NS'">
-  </span>
-  <span class="logo-text">Nails Shop<small>uñas press on</small></span>
-</a>      <button class="pill ghost" id="navCart">Mi pedido (<span id="navN">0</span>)</button>
+    <a class="logo" href="#top" aria-label="Nails Shop">
+      <span class="logo-badge">
+        <img src="fotos/logo.png" alt="Logo Nails Shop" onerror="this.style.display='none';this.parentNode.textContent='NS'">
+      </span>
+      <span class="logo-text">Nails Shop<small>uñas press on</small></span>
+    </a>
+    <button class="pill ghost" id="navCart">Mi pedido (<span id="navN">0</span>)</button>
   </div>
 </nav>
 
@@ -239,7 +210,6 @@ footer a{color:var(--plum);font-weight:700}
         <a class="pill" href="#catalogo">Ver catálogo</a>
         <a class="pill ghost" href="#pedir">Cómo pedir y envíos</a>
       </div>
-    </div>
     </div>
   </section>
 
@@ -319,74 +289,27 @@ footer a{color:var(--plum);font-weight:700}
 <div class="ov" id="lb">
   <img id="lbi" alt="Diseño ampliado">
   <div class="lb-controls">
-   <button type="button" class="lb-btn" id="lbPrev" onclick="stepLightbox(-1)">‹ Puestas</button>
-  <span id="lbc"></span>
-  <button type="button" class="lb-btn" id="lbNext" onclick="stepLightbox(1)">Real ›</button>
+    <button type="button" class="lb-btn" id="lbPrev" onclick="stepLightbox(-1)">‹ Puestas</button>
+    <span id="lbc"></span>
+    <button type="button" class="lb-btn" id="lbNext" onclick="stepLightbox(1)">Real ›</button>
   </div>
 </div>
 
 <script>
 const WHATSAPP = "573166639178";
-const CARPETA = "fotos/"; // Si pones solo el nombre (ej. 1.jpg), lo busca en fotos/1.jpg
+const CARPETA = "fotos/";
 
-// =========================================================================
-// CONEXIÓN CON GOOGLE SHEETS:
-// Pega aquí el enlace CSV que te da Google Sheets en:
-// Archivo -> Compartir -> Publicar en la web -> Valores separados por comas (.csv)
-// =========================================================================
 const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRIurDMeQcdkxvsSZpjYLkJGZ53Xop9g3ZAHkYSoSqbq8Au2OT4nggBBHVFsZTie33Gyu5c01uYrVpS/pub?gid=0&single=true&output=csv";
 
-// Catálogo de respaldo (se usa si aún no pegas el enlace de la hoja o no hay internet).
-// Todos tienen tanto img (original) como imgReal (en realidad).
 let CATALOGO = [
   { id:"1",    nombre:"Diseño #1",    precio:16000, stock:1, activo:true, img:"1.jpg",    imgReal:"1-real.jpg" },
   { id:"2",    nombre:"Diseño #2",    precio:15000, stock:1, activo:true, img:"2.jpg",    imgReal:"2-real.jpg" },
   { id:"3",    nombre:"Diseño #3",    precio:18000, stock:1, activo:true, img:"3.jpg",    imgReal:"3-real.jpg" },
   { id:"4",    nombre:"Diseño #4",    precio:15000, stock:1, activo:true, img:"4.jpg",    imgReal:"4-real.jpg" },
-  { id:"5",    nombre:"Diseño #5",    precio:17000, stock:2, activo:true, img:"5.jpg",    imgReal:"5-real.jpg" },
-  { id:"7.1",  nombre:"Diseño #7.1",  precio:18000, stock:1, activo:true, img:"7.1.jpg",  imgReal:"7.1-real.jpg" },
-  { id:"8",    nombre:"Diseño #8",    precio:16000, stock:2, activo:true, img:"8.jpg",    imgReal:"8-real.jpg" },
-  { id:"14",   nombre:"Diseño #14",   precio:12000, stock:2, activo:true, img:"14.jpg",   imgReal:"14-real.jpg" },
-  { id:"g",    nombre:"Diseño #g",    precio:16000, stock:1, activo:true, img:"g.jpg",    imgReal:"g-real.jpg" },
-  { id:"10",   nombre:"Diseño #10",   precio:18000, stock:2, activo:true, img:"10.jpg",   imgReal:"10-real.jpg" },
-  { id:"11",   nombre:"Diseño #11",   precio:14000, stock:1, activo:true, img:"11.jpg",   imgReal:"11-real.jpg" },
-  { id:"12",   nombre:"Diseño #12",   precio:16000, stock:1, activo:true, img:"12.jpg",   imgReal:"12-real.jpg" },
-  { id:"56",   nombre:"Diseño #56",   precio:16000, stock:1, activo:true, img:"56.jpg",   imgReal:"56-real.jpg" },
-  { id:"16.2", nombre:"Diseño #16.2", precio:13000, stock:1, activo:true, img:"16.2.jpg", imgReal:"16.2-real.jpg" },
-  { id:"17",   nombre:"Diseño #17",   precio:16000, stock:1, activo:true, img:"17.jpg",   imgReal:"17-real.jpg" },
-  { id:"18",   nombre:"Diseño #18",   precio:16000, stock:1, activo:true, img:"18.jpg",   imgReal:"18-real.jpg" },
-  { id:"26",   nombre:"Diseño #26",   precio:15000, stock:1, activo:true, img:"26.jpg",   imgReal:"26-real.jpg" },
-  { id:"19",   nombre:"Diseño #19",   precio:17000, stock:1, activo:true, img:"19.jpg",   imgReal:"19-real.jpg" },
-  { id:"27",   nombre:"Diseño #27",   precio:17000, stock:1, activo:true, img:"27.jpg",   imgReal:"27-real.jpg" },
-  { id:"28",   nombre:"Diseño #28",   precio:16000, stock:1, activo:true, img:"28.jpg",   imgReal:"28-real.jpg" },
-  { id:"29.4", nombre:"Diseño #29.4", precio:15000, stock:1, activo:true, img:"29.4.jpg", imgReal:"29.4-real.jpg" },
-  { id:"30",   nombre:"Diseño #30",   precio:16000, stock:1, activo:true, img:"30.jpg",   imgReal:"30-real.jpg" },
-  { id:"35",   nombre:"Diseño #35",   precio:19000, stock:1, activo:true, img:"35.jpg",   imgReal:"35-real.jpg" },
-  { id:"34",   nombre:"Diseño #34",   precio:20000, stock:1, activo:true, img:"34.jpg",   imgReal:"34-real.jpg" },
-  { id:"38.7", nombre:"Diseño #38.7", precio:13000, stock:1, activo:true, img:"38.7.jpg", imgReal:"38.7-real.jpg" },
-  { id:"36",   nombre:"Diseño #36",   precio:18000, stock:1, activo:true, img:"36.jpg",   imgReal:"36-real.jpg" },
-  { id:"39",   nombre:"Diseño #39",   precio:19000, stock:1, activo:true, img:"39.jpg",   imgReal:"39-real.jpg" },
-  { id:"42",   nombre:"Diseño #42",   precio:18000, stock:1, activo:true, img:"42.jpg",   imgReal:"42-real.jpg" },
-  { id:"41",   nombre:"Diseño #41",   precio:13000, stock:1, activo:true, img:"41.jpg",   imgReal:"41-real.jpg" },
-  { id:"44",   nombre:"Diseño #44",   precio:13000, stock:1, activo:true, img:"44.jpg",   imgReal:"44-real.jpg" },
-  { id:"45",   nombre:"Diseño #45",   precio:15000, stock:1, activo:true, img:"45.jpg",   imgReal:"45-real.jpg" },
-  { id:"46",   nombre:"Diseño #46",   precio:16000, stock:1, activo:true, img:"46.jpg",   imgReal:"46-real.jpg" },
-  { id:"47",   nombre:"Diseño #47",   precio:18000, stock:1, activo:true, img:"47.jpg",   imgReal:"47-real.jpg" },
-  { id:"48",   nombre:"Diseño #48",   precio:14000, stock:1, activo:true, img:"48.jpg",   imgReal:"48-real.jpg" },
-  { id:"49",   nombre:"Diseño #49",   precio:14000, stock:1, activo:true, img:"49.jpg",   imgReal:"49-real.jpg" },
-  { id:"50",   nombre:"Diseño #50",   precio:13000, stock:1, activo:true, img:"50.jpg",   imgReal:"50-real.jpg" },
-  { id:"51",   nombre:"Diseño #51",   precio:17000, stock:1, activo:true, img:"51.jpg",   imgReal:"51-real.jpg" },
-  { id:"52",   nombre:"Diseño #52",   precio:17000, stock:1, activo:true, img:"52.jpg",   imgReal:"52-real.jpg" },
-  { id:"60",   nombre:"Diseño #60",   precio:18000, stock:1, activo:true, img:"60.jpg",   imgReal:"60-real.jpg" },
-  { id:"58",   nombre:"Diseño #58",   precio:17000, stock:1, activo:true, img:"58.jpg",   imgReal:"58-real.jpg" },
-  { id:"62",   nombre:"Diseño #62",   precio:15000, stock:1, activo:true, img:"62.jpg",   imgReal:"62-real.jpg" },
-  { id:"67",   nombre:"Diseño #67",   precio:16000, stock:1, activo:true, img:"67.jpg",   imgReal:"67-real.jpg" },
-  { id:"64",   nombre:"Diseño #64",   precio:18000, stock:1, activo:true, img:"64.jpg",   imgReal:"64-real.jpg" },
-  { id:"66",   nombre:"Diseño #66",   precio:16000, stock:1, activo:true, img:"66.jpg",   imgReal:"66-real.jpg" }
+  { id:"5",    nombre:"Diseño #5",    precio:17000, stock:2, activo:true, img:"5.jpg",    imgReal:"5-real.jpg" }
 ];
 
 const cop = n => "$" + Number(n).toLocaleString("es-CO");
-// Soporta tanto archivos locales (ej. "1.jpg") como URLs completas (ej. "https://...")
 const imgSrc = file => /^https?:\/\//i.test(file) ? file : CARPETA + file;
 
 let carrito = {};
@@ -399,7 +322,6 @@ const q = document.getElementById("q");
 const sort = document.getElementById("sort");
 const count = document.getElementById("count");
 
-// Lector CSV simple para Google Sheets
 function parseCSV(text){
   const rows = [];
   let row = [], val = "", inQuotes = false;
@@ -428,10 +350,15 @@ async function cargarDesdeSheet(){
     const csv = await res.text();
     const rows = parseCSV(csv);
     if(rows.length < 2) return;
+
     const headers = rows[0].map(h => h.trim().toLowerCase());
-    const idx = vistaActiva[p.id] ?? 0;
-    const items = rows.slice(1).map(r => {
-      const get = name => (r[idx(name)] || "").trim();
+    const colIdx = name => headers.indexOf(name.toLowerCase());
+
+    const rawRows = rows.slice(1).map(r => {
+      const get = name => {
+        const i = colIdx(name);
+        return i >= 0 ? (r[i] || "").trim() : "";
+      };
       const id = get("id");
       if(!id) return null;
       return {
@@ -444,8 +371,20 @@ async function cargarDesdeSheet(){
         imgReal: get("imgreal") || ""
       };
     }).filter(Boolean);
+
+    const logoRow = rawRows.find(x => x.id.toLowerCase() === "logo");
+    if(logoRow && logoRow.img){
+      const logoImg = document.querySelector(".logo-badge img");
+      if(logoImg){
+        logoImg.style.display = "block";
+        logoImg.src = imgSrc(logoRow.img);
+      }
+    }
+
+    const items = rawRows.filter(x => x.id.toLowerCase() !== "logo");
     if(items.length){
       CATALOGO = items;
+      vistaActiva = {};
       renderCatalogo();
       renderPedido();
     }
@@ -455,14 +394,14 @@ async function cargarDesdeSheet(){
 }
 
 function fotosDe(p){
- const realFile = p.imgReal || p.img.replace(/(\.[^.]+)$/, "-real$1");
-  return [
-    { src: imgSrc(p.img), label: "Puestas", file: p.img },
-    { src: imgSrc(realFile), label: "Real", file: realFile }
-  ];
+  const list = [{ src: imgSrc(p.img), label: "Puestas", file: p.img }];
+  if(p.imgReal){
+    list.push({ src: imgSrc(p.imgReal), label: "Real", file: p.imgReal });
+  }
+  return list;
 }
 
-  function handleImgError(img){
+function handleImgError(img){
   const fb = img.dataset.fb;
   if(fb && img.src !== fb && !img.dataset.triedFb){
     img.dataset.triedFb = "1";
@@ -508,22 +447,10 @@ function stepSlide(event, prodId, delta){
   goSlide(prodId, next);
 }
 
-function onCarouselScroll(track, prodId){
-  if(!track.clientWidth) return;
-  const idx = Math.round(track.scrollLeft / track.clientWidth);
-  if(vistaActiva[prodId] === idx) return;
-  vistaActiva[prodId] = idx;
-
-  const card = track.closest(".card");
-  if(!card) return;
-  card.querySelectorAll(".thumb").forEach((b, i) => b.classList.toggle("active", i === idx));
-  card.querySelectorAll(".dot").forEach((d, i) => d.classList.toggle("active", i === idx));
-}
-
 function badgeHTML(stock){
   if(stock <= 0) return `<span class="badge b-off">Agotado</span>`;
   if(stock > 1) return `<span class="badge b-ok">Disponible: ${stock} sets</span>`;
-  return `<span> </span>`;
+  return `<span></span>`;
 }
 
 function renderCatalogo(){
@@ -543,28 +470,28 @@ function renderCatalogo(){
     const idx = Math.min(vistaActiva[p.id] || 0, fotos.length - 1);
     const hasTwo = fotos.length > 1;
 
-   const slidesHTML = fotos.map((f, i) => {
-  const other = fotos[1 - i];
-  const fallback = other ? other.src : "";
-  return `
-    <div
-      class="slide ${i === idx ? "active" : ""}"
-      onpointerdown="dragMoved=false"
-      onpointermove="dragMoved=true"
-      onclick="if(!dragMoved) zoom('${p.id}', ${i})"
-    >
-      ${hasTwo ? `<span class="view-tag">${f.label}</span>` : ""}
-      <img
-        src="${f.src}"
-        alt="${p.nombre} — ${f.label}"
-        loading="lazy"
-        data-fb="${fallback}"
-        data-label="${f.label}"
-        onerror="handleImgError(this)"
-      >
-    </div>
-  `;
-}).join("");
+    const slidesHTML = fotos.map((f, i) => {
+      const other = fotos[1 - i];
+      const fallback = other ? other.src : "";
+      return `
+        <div
+          class="slide ${i === idx ? "active" : ""}"
+          onpointerdown="dragMoved=false"
+          onpointermove="dragMoved=true"
+          onclick="if(!dragMoved) zoom('${p.id}', ${i})"
+        >
+          ${hasTwo ? `<span class="view-tag">${f.label}</span>` : ""}
+          <img
+            src="${f.src}"
+            alt="${p.nombre} — ${f.label}"
+            loading="lazy"
+            data-fb="${fallback}"
+            data-label="${f.label}"
+            onerror="handleImgError(this)"
+          >
+        </div>
+      `;
+    }).join("");
 
     const controlsHTML = hasTwo ? `
       <button type="button" class="arr prev" title="Foto anterior" aria-label="Foto anterior de ${p.nombre}" onclick="stepSlide(event, '${p.id}', -1)">‹</button>
@@ -591,7 +518,7 @@ function renderCatalogo(){
       <article class="card ${agotado?"sold":""}" data-id="${p.id}">
         <div class="ph">
           ${badgeHTML(p.stock)}
-          <div class="carousel" onscroll="onCarouselScroll(this, '${p.id}')">
+          <div class="carousel">
             ${slidesHTML}
           </div>
           ${controlsHTML}
@@ -609,11 +536,6 @@ function renderCatalogo(){
       </article>
     `;
   }).join("");
-
-  Object.entries(vistaActiva).forEach(([id, i]) => {
-    const card = grid.querySelector(`[data-id="${CSS.escape(id)}"] .carousel`);
-    if(card && i > 0) card.scrollLeft = i * card.clientWidth;
-  });
 }
 
 function addItem(id){
