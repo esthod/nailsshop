@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nails Shop · Uñas press on</title>
+<title>Nails Shop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -27,39 +27,65 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Figtree,system-ui,sans-serif;padding-bottom:96px}
 h1,h2,h3,.f{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.1;color:var(--plum2)}
 button,input,select{font:inherit;color:inherit}
-.wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+.wrap{max-width:1160px;
+  margin:0 auto;
+  padding:0 24px;}
 
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font:italic 700 1.45rem Fraunces,serif;color:var(--plum2);text-decoration:none}
-.logo small{font:500 .72rem Figtree;color:var(--soft);margin-left:8px;font-style:normal}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:66px;padding:6px 0}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--plum2)}
+.logo-badge{
+  width:46px;height:46px;border-radius:50%;overflow:hidden;flex:0 0 46px;
+  background:var(--rose);border:2px solid var(--line);
+  display:grid;place-items:center;
+}
+.logo-badge img{width:100%;height:100%;object-fit:cover;display:block}
+.logo-text{font:italic 700 1.25rem Fraunces,serif;line-height:1}
+.logo small{display:block;font:500 .72rem Figtree,sans-serif;color:var(--soft);font-style:normal;margin-top:2px}
 
 .pill{border:0;border-radius:99px;background:var(--plum);color:var(--on-plum);padding:9px 18px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
 .pill.ghost{background:transparent;color:var(--plum);border:1.5px solid var(--plum)}
 
-.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center;padding:38px 0 24px}
+.hero{display:grid;
+  grid-template-columns:1fr;
+  gap:24px;
+  align-items:center;
+  padding:42px 0 32px;}
 .hero h1{font-size:clamp(2.3rem,6vw,4.2rem);letter-spacing:-.02em}
 .hero h1 em{color:var(--gold)}
 .hero p{color:var(--soft);font-size:1.05rem;max-width:36ch;margin:14px 0 22px}
 .hero .btns{display:flex;gap:10px;flex-wrap:wrap}
 
-.arcs{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;align-items:end}
-.arcs .arc{border-radius:999px 999px 24px 24px;overflow:hidden;background:var(--rose);aspect-ratio:3/5;display:grid;place-items:center;color:var(--plum2);font-weight:700;font-size:.9rem;text-align:center;padding:10px}
-.arcs .arc:nth-child(2){aspect-ratio:3/6}
-.arcs img{width:100%;height:100%;object-fit:cover;display:block}
+.logo-hero{display:flex;justify-content:center;align-items:center}
+.logo-circle{
+  width:min(170px,78vw);
+  aspect-ratio:1/1;
+  border-radius:50%;
+  overflow:hidden;
+  background:var(--rose);
+  border:6px solid var(--card);
+  box-shadow:0 14px 36px rgba(90,61,107,.16);
+  display:grid;
+  place-items:center;
+}
+.logo-circle img{width:100%;height:100%;object-fit:cover;display:block}
 
-.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 8px}
+.perks{display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:16px;
+  margin:24px 0 40px;}
 .perks div{background:var(--blush);border-radius:16px;padding:14px 16px;font-size:.9rem;color:var(--soft)}
 .perks b{display:block;color:var(--plum2);font-size:.98rem;margin-bottom:2px}
 
-.tools{margin:34px 0 18px}
+.tools{margin:40px 0 24px;}
 .tools h2{font-size:2rem;margin-bottom:14px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .row input,.row select{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px}
 .row input{flex:1;min-width:200px}
 #count{color:var(--soft);font-size:.9rem;margin-top:10px}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:20px}
+.grid{display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));
+  gap:22px;}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
 
 .ph{position:relative;aspect-ratio:4/5;background:var(--rose);overflow:hidden}
@@ -175,8 +201,13 @@ footer a{color:var(--plum);font-weight:700}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.perks{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}}
 @media(max-width:520px){
   .grid{grid-template-columns:1fr 1fr;gap:12px}
-  .info h3{font-size:1.05rem}
-  .price{font-size:1.15rem}
+  .info{padding:10px 10px 12px;gap:2px}
+  .info small{font-size:.72rem}
+  .info h3{font-size:.92rem;line-height:1.15}
+  .buy{padding-top:6px;gap:6px}
+  .price{font-size:.98rem}
+  .add{padding:6px 10px;font-size:.78rem;border-radius:10px}
+  .badge{font-size:.66rem;padding:3px 8px}
   .view-tag{display:none}
   .arr{width:26px;height:26px;font-size:1.05rem}
   .arr.prev{left:6px}
@@ -193,8 +224,12 @@ footer a{color:var(--plum);font-weight:700}
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top">Nails Shop<small>uñas press on</small></a>
-    <button class="pill ghost" id="navCart">Mi pedido (<span id="navN">0</span>)</button>
+<a class="logo" href="#top" aria-label="Nails Shop">
+  <span class="logo-badge">
+    <img src="fotos/logo.png" alt="Logo Nails Shop" onerror="this.style.display='none';this.parentNode.textContent='NS'">
+  </span>
+  <span class="logo-text">Nails Shop<small>uñas press on</small></span>
+</a>      <button class="pill ghost" id="navCart">Mi pedido (<span id="navN">0</span>)</button>
   </div>
 </nav>
 
@@ -208,14 +243,13 @@ footer a{color:var(--plum);font-weight:700}
         <a class="pill ghost" href="#pedir">Cómo pedir y envíos</a>
       </div>
     </div>
-    <div class="arcs" id="arcs"></div>
+    </div>
   </section>
 
   <div class="perks">
     <div><b>24 piezas, 12 tamaños</b>Ajuste ideal para cada dedo.</div>
     <div><b>Adhesivos doble cara</b>Incluidos en el paquete.</div>
     <div><b>Recorta y lima fácil</b>Adapta el largo y la forma.</div>
-    <div><b>Pasto y envíos nacionales</b>Villa de los Ríos, contra entrega e Inter Rapidísimo.</div>
   </div>
 
   <section class="tools" id="catalogo">
@@ -247,9 +281,8 @@ footer a{color:var(--plum);font-weight:700}
       <h2>Envíos de tu pedido</h2>
       <ul>
         <li><b>Recogida sin costo</b> en Pasto, barrio Villa de los Ríos.</li>
-        <li><b>Contra entrega</b> solo en la ciudad de Pasto.</li>
-        <li><b>Envíos nacionales</b> a través de Inter Rapidísimo; el pago del producto debe realizarse primero.</li>
-        <li>Los clientes asumen el valor del envío.</li>
+        <li><b>Contra entrega en Pasto:</b> pides hoy y pagas al momento de la entrega.</li>
+        <li><b>Fuera de Pasto (envíos nacionales):</b> por Inter Rapidísimo. Se paga el total del pedido por adelantado y el cliente asume el valor del envío.</li>
       </ul>
     </section>
   </div>
@@ -274,13 +307,13 @@ footer a{color:var(--plum);font-weight:700}
     <label class="fld">Forma de entrega
       <select id="ent">
         <option>Recogida sin costo en Pasto (Barrio Villa de los Ríos)</option>
-        <option>Contra entrega en Pasto</option>
-        <option>Envío nacional por Inter Rapidísimo (pago previo)</option>
+        <option>Contra entrega en Pasto (pagas al recibir)</option>
+        <option>Fuera de Pasto · Inter Rapidísimo (pago previo + envío a cargo del cliente)</option>
       </select>
     </label>
     <label class="fld">Barrio, dirección o ciudad<input id="dir" placeholder="Ej. Villa de los Ríos, Pasto"></label>
     <div class="tot"><span>Total</span><span id="tot">$0</span></div>
-    <p class="note">El pago del producto se realiza primero y el cliente asume el valor del envío.</p>
+    <p class="note" id="pagoNote">En Pasto pagas al recibir. Si es fuera de Pasto, se cancela el total por adelantado y el envío corre por cuenta del cliente.</p>
     <button class="wa" id="send">Enviar pedido por WhatsApp</button>
     <button class="pill ghost" id="copy">Copiar resumen</button>
   </div>
@@ -289,9 +322,9 @@ footer a{color:var(--plum);font-weight:700}
 <div class="ov" id="lb">
   <img id="lbi" alt="Diseño ampliado">
   <div class="lb-controls">
-    <button type="button" class="lb-btn" id="lbPrev" onclick="stepLightbox(-1)">‹ Diseño</button>
-    <span id="lbc"></span>
-    <button type="button" class="lb-btn" id="lbNext" onclick="stepLightbox(1)">En realidad ›</button>
+   <button type="button" class="lb-btn" id="lbPrev" onclick="stepLightbox(-1)">‹ Puestas</button>
+  <span id="lbc"></span>
+  <button type="button" class="lb-btn" id="lbNext" onclick="stepLightbox(1)">Real ›</button>
   </div>
 </div>
 
@@ -304,7 +337,7 @@ const CARPETA = "fotos/"; // Si pones solo el nombre (ej. 1.jpg), lo busca en fo
 // Pega aquí el enlace CSV que te da Google Sheets en:
 // Archivo -> Compartir -> Publicar en la web -> Valores separados por comas (.csv)
 // =========================================================================
-const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRIurDMeQcdkxvsSZpjYLkJGZ53Xop9g3ZAHkYSoSqbq8Au2OT4nggBBHVFsZTie33Gyu5c01uYrVpS/pub?gid=0&single=true&output=csv";
+const SHEET_CSV_URL = "https://script.google.com/macros/s/AKfycbywkKZpRAwyKSK-n5NVyS--4MfoVj2Z8p5hJ6VvHd76xZ5_YrAdtVGrgcowHwJCEREDAw/exec";
 
 // Catálogo de respaldo (se usa si aún no pegas el enlace de la hoja o no hay internet).
 // Todos tienen tanto img (original) como imgReal (en realidad).
@@ -416,7 +449,6 @@ async function cargarDesdeSheet(){
     }).filter(Boolean);
     if(items.length){
       CATALOGO = items;
-      renderArcs();
       renderCatalogo();
       renderPedido();
     }
@@ -426,9 +458,9 @@ async function cargarDesdeSheet(){
 }
 
 function fotosDe(p){
-  const list = [{ src: imgSrc(p.img), label: "Diseño", file: p.img }];
+  const list = [{ src: imgSrc(p.img), label: "Puestas", file: p.img }];
   if(p.imgReal){
-    list.push({ src: imgSrc(p.imgReal), label: "En realidad", file: p.imgReal });
+    list.push({ src: imgSrc(p.imgReal), label: "Real", file: p.imgReal });
   }
   return list;
 }
@@ -473,19 +505,10 @@ function onCarouselScroll(track, prodId){
   card.querySelectorAll(".dot").forEach((d, i) => d.classList.toggle("active", i === idx));
 }
 
-function renderArcs(){
-  const picks = CATALOGO.filter(x => x.activo && x.stock > 0).slice(0,3);
-  document.getElementById("arcs").innerHTML = picks.map(p => `
-    <div class="arc">
-      <img src="${imgSrc(p.img)}" alt="${p.nombre}" onerror="this.style.display='none';this.parentNode.textContent='${p.nombre}'">
-    </div>
-  `).join("");
-}
-
 function badgeHTML(stock){
   if(stock <= 0) return `<span class="badge b-off">Agotado</span>`;
-  if(stock === 1) return `<span class="badge b-warn">Último set</span>`;
-  return `<span class="badge b-ok">Disponible: ${stock} sets</span>`;
+  if(stock > 1) return `<span class="badge b-ok">Disponible: ${stock} sets</span>`;
+  return `<span> </span>`;
 }
 
 function renderCatalogo(){
@@ -689,7 +712,6 @@ document.getElementById("copy").onclick = () => {
 q.oninput = renderCatalogo;
 sort.onchange = renderCatalogo;
 
-renderArcs();
 renderCatalogo();
 renderPedido();
 cargarDesdeSheet();
