@@ -95,12 +95,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;min-heig
   scroll-behavior:smooth;scrollbar-width:none;
   touch-action:pan-x;
 }
-.carousel::-webkit-scrollbar{display:none}
-.slide{
-  flex:0 0 100%;width:100%;height:100%;
-  scroll-snap-align:start;position:relative;
-  cursor:zoom-in;display:grid;place-items:center;
-}
+.carousel{position:relative;width:100%;height:100%;overflow:hidden}
+.slide{position:absolute;inset:0;width:100%;height:100%;display:none;cursor:zoom-in;place-items:center}
+.slide.active{display:grid}
 .slide img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
 .card.sold .slide img{filter:grayscale(.85) opacity(.6)}
 
@@ -458,29 +455,29 @@ async function cargarDesdeSheet(){
 }
 
 function fotosDe(p){
-  const list = [{ src: imgSrc(p.img), label: "Puestas", file: p.img }];
-  if(p.imgReal){
-    list.push({ src: imgSrc(p.imgReal), label: "Real", file: p.imgReal });
-  }
-  return list;
+ const realFile = p.imgReal || p.img.replace(/(\.[^.]+)$/, "-real$1");
+  return [
+    { src: imgSrc(p.img), label: "Puestas", file: p.img },
+    { src: imgSrc(realFile), label: "Real", file: realFile }
+  ];
 }
 
 function goSlide(prodId, idx){
   const p = CATALOGO.find(x => x.id === prodId);
   if(!p) return;
   const fotos = fotosDe(p);
-  const safeIdx = Math.max(0, Math.min(idx, fotos.length - 1));
+  const safeIdx = ((idx % fotos.length) + fotos.length) % fotos.length;
   vistaActiva[prodId] = safeIdx;
 
   const card = grid.querySelector(`[data-id="${CSS.escape(prodId)}"]`);
   if(!card) return;
 
-  const track = card.querySelector(".carousel");
-  if(track){
-    track.scrollTo({ left: safeIdx * track.clientWidth, behavior: "smooth" });
-  }
+  card.querySelectorAll(".slide").forEach((s, i) => s.classList.toggle("active", i === safeIdx));
   card.querySelectorAll(".thumb").forEach((b, i) => b.classList.toggle("active", i === safeIdx));
   card.querySelectorAll(".dot").forEach((d, i) => d.classList.toggle("active", i === safeIdx));
+
+  const tag = card.querySelector(".view-tag");
+  if(tag && fotos[safeIdx]) tag.textContent = fotos[safeIdx].label;
 }
 
 function stepSlide(event, prodId, delta){
